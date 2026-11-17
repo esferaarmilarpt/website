@@ -7,6 +7,10 @@
 (function () {
   const EPS = window.EPISODIOS || [];
   const $ = (s, el = document) => el.querySelector(s);
+  /* Limpa o texto antes de entrar no HTML do cartão (17/11): < > & " ' passam a ser só texto */
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  /* Só aceita links do YouTube ou do Instagram por https:// */
+  const linkOk = l => /^https:\/\/(www\.|m\.)?(youtube\.com\/(shorts\/|watch\?v=)|youtu\.be\/|instagram\.com\/(p|reel)\/)/.test(l || '');
   const disponiveis = EPS.filter(e => e.estado === 'no-ar');
 
   /* Datas e números em português de Portugal */
@@ -21,17 +25,17 @@
     const selo = noAr ? '<span class="selo selo-ar">No ar</span>'
                       : `<span class="selo">${e.estreia ? 'Estreia ' + fmtData(e.estreia) : 'Segunda-feira'}</span>`;
     const imagem = e.imagem
-      ? `<img src="${e.imagem}" alt="" width="640" height="688" loading="lazy">`
+      ? `<img src="${esc(e.imagem)}" alt="" width="640" height="688" loading="lazy">`
       : '<span class="cartao-vazio"><img src="img/logo.webp" alt="" width="178" height="240"></span>';
-    let meta = e.duracao || '';
+    let meta = esc(e.duracao);
     if (e.valor != null) meta = e.variacao == null ? `${fmtDolar(e.valor)} <span>Ponto de partida</span>` /* ponto-de-partida */
       : `${fmtDolar(e.valor)} <span class="${e.variacao >= 0 ? 'sobe' : 'desce'}">${fmtPct(e.variacao)}</span>`;
-    return `<li><button type="button" class="cartao" data-abrir="${e.id}" ${noAr ? '' : 'aria-disabled="true"'}
-              aria-label="${e.etiqueta}: ${e.titulo}${noAr ? '' : ' (ainda não saiu)'}">
+    return `<li><button type="button" class="cartao" data-abrir="${esc(e.id)}" ${noAr ? '' : 'aria-disabled="true"'}
+              aria-label="${esc(e.etiqueta)}: ${esc(e.titulo)}${noAr ? '' : ' (ainda não saiu)'}">
       <span class="cartao-imagem">${selo}${imagem}</span>
       <span class="cartao-corpo">
-        <span class="cartao-etiqueta">${e.etiqueta}</span>
-        <span class="cartao-titulo">${e.titulo}</span>
+        <span class="cartao-etiqueta">${esc(e.etiqueta)}</span>
+        <span class="cartao-titulo">${esc(e.titulo)}</span>
         <span class="cartao-meta"><span>${meta}</span>${noAr ? '<span class="cartao-play" aria-hidden="true">▶</span>' : ''}</span>
       </span>
     </button></li>`;
@@ -70,15 +74,15 @@
     $('#janela-etiqueta').textContent = [e.etiqueta, fmtData(e.estreia), e.duracao].filter(Boolean).join(' · ');
     $('#janela-titulo').textContent = e.titulo;
     $('#janela-resumo').textContent = e.resumo;
-    $('#janela-link').href = e.link;
+    $('#janela-link').href = linkOk(e.link) ? e.link : '#';
     $('#janela-link').firstChild.textContent = 'Abrir no ' + origem(e.link) + ' ';
 
     /* O vídeo aparece logo ao abrir o episódio (o clique no cartão já é o pedido da pessoa),
        como na página Verificação. YouTube em modo de privacidade reforçada (youtube-nocookie). */
-    const src = embed(e.link);
+    const src = linkOk(e.link) ? embed(e.link) : '';
     $('#leitor').innerHTML = src
-      ? `<iframe src="${src}" title="${e.etiqueta}: ${e.titulo}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`
-      : (e.imagem ? `<img src="${e.imagem}" alt="" width="640" height="688">` : '');
+      ? `<iframe src="${esc(src)}" title="${esc(e.etiqueta)}: ${esc(e.titulo)}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`
+      : (e.imagem ? `<img src="${esc(e.imagem)}" alt="" width="640" height="688">` : '');
 
     const c = $('#janela-carteira');
     c.hidden = e.valor == null;
