@@ -102,5 +102,19 @@ window.EPISODIOS = [
     "link": "https://www.youtube.com/shorts/_pcnPnBt6TQ",
     "valor": 14587,
     "variacao": -3.01
+  },
+  {
+    "id": "atualizacao-5",
+    "fase": "semanal",
+    "etiqueta": "Atualização 5",
+    "titulo": "Semana 5",
+    "duracao": "1:20",
+    "estreia": "2026-11-17",
+    "resumo": "Menos 2,2 % na semana. Os dados on-chain avisam que podem vir mais quedas, por isso não comprei: onde entro em long e onde procuro shorts.",
+    "imagem": "img/atualizacao-5.webp",
+    "estado": "no-ar",
+    "link": "https://youtube.com/shorts/qjd67IQd5rg",
+    "valor": 14265,
+    "variacao": -2.21
   }
 ];
