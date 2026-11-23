@@ -116,5 +116,19 @@ window.EPISODIOS = [
     "link": "https://youtube.com/shorts/qjd67IQd5rg",
     "valor": 14265,
     "variacao": -2.21
+  },
+  {
+    "id": "atualizacao-6",
+    "fase": "semanal",
+    "etiqueta": "Atualização 6",
+    "titulo": "Semana 6",
+    "duracao": "2:32",
+    "estreia": "2026-11-23",
+    "resumo": "Mais 0,34 % na semana. O preço foi buscar liquidez no semanal e abri um long com 5 % da carteira. Hoje rompeu para cima com volume: pode ser um fundo de médio ou longo prazo.",
+    "imagem": "img/atualizacao-6.webp",
+    "estado": "no-ar",
+    "link": "https://youtube.com/shorts/snTMMiroZAk",
+    "valor": 14313,
+    "variacao": 0.34
   }
 ];
