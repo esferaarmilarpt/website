@@ -130,5 +130,19 @@ window.EPISODIOS = [
     "link": "https://youtube.com/shorts/snTMMiroZAk",
     "valor": 14313,
     "variacao": 0.34
+  },
+  {
+    "id": "atualizacao-7",
+    "fase": "semanal",
+    "etiqueta": "Atualização 7",
+    "titulo": "Semana 7",
+    "duracao": "1:44",
+    "estreia": "2026-12-01",
+    "resumo": "Menos 0,6 % na semana, com uma trade que saiu a zero. 10 de 14 indicadores on-chain estão em zona de fundo: ainda não comprei, mas estou atento para comprar, só com confirmação e stop.",
+    "imagem": "img/atualizacao-7.webp",
+    "estado": "no-ar",
+    "link": "https://youtube.com/shorts/A8YF7SXS2_I",
+    "valor": 14226.76,
+    "variacao": -0.6
   }
 ];
