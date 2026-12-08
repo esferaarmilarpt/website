@@ -67,6 +67,7 @@
     { "n": 63, "tipo": "long",  "par": "BTC",     "capital": 1400.00,  "capitalTotal": 14128.43, "abertura": "2026-12-03", "fecho": "2026-12-04", "pnl": -102.33 },
     { "n": 64, "tipo": "long",  "par": "ETH",     "capital": 1400.00,  "capitalTotal": 14026.10, "abertura": "2026-12-03", "fecho": "2026-12-04", "pnl": -133.38 },
     { "n": 65, "tipo": "long",  "par": "SOL",     "capital": 1400.00,  "capitalTotal": 13892.72, "abertura": "2026-12-03", "fecho": "2026-12-04", "pnl": -147.21 },
-    { "n": 66, "tipo": "long",  "par": "ZEC",     "capital": 700.00,   "capitalTotal": 13745.51, "abertura": "2026-12-04", "fecho": "2026-12-04", "pnl": 8.11 }
+    { "n": 66, "tipo": "long",  "par": "ZEC",     "capital": 700.00,   "capitalTotal": 13745.51, "abertura": "2026-12-04", "fecho": "2026-12-04", "pnl": 8.11 },
+    { "n": 67, "tipo": "long",  "par": "BTC",     "capital": 4280.00,  "capitalTotal": 14228.13, "abertura": "2026-12-01", "fecho": "2026-12-02", "pnl": -99.70 }
   ]
 }

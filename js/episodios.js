@@ -144,5 +144,19 @@ window.EPISODIOS = [
     "link": "https://youtube.com/shorts/A8YF7SXS2_I",
     "valor": 14226.76,
     "variacao": -0.6
+  },
+  {
+    "id": "atualizacao-8",
+    "fase": "semanal",
+    "etiqueta": "Atualização 8",
+    "titulo": "Semana 8",
+    "duracao": "0:59",
+    "estreia": "2026-12-08",
+    "resumo": "Menos 3,3 % na semana. Desde 15/10, o Bitcoin caiu 41 % e a carteira 15 %: hoje compra 0,29 BTC, mais 45 % do que no máximo (0,20 BTC).",
+    "imagem": "img/atualizacao-8.webp",
+    "estado": "no-ar",
+    "link": "https://youtube.com/shorts/KVpRZcVExw0",
+    "valor": 13752.24,
+    "variacao": -3.3
   }
 ];
